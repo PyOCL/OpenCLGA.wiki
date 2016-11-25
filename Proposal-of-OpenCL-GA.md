@@ -111,10 +111,10 @@ __kernel void main(... a lot of parameters ...) {
   mutate(thread_chromosome);
 
 }
+```
 
 In sequential GA, the crossover can be done with any two chromosomes. In parallel GA, we cannot do it because we may crossover a chromosome which is also crossovered by other chromosome.
 
 So, we have three choices: 1. use elite list (the survivors), 2. group different chromosomes for crossover, 3. make it as a sequential. We should implement the elite list as our first version... 
 
-```
 
