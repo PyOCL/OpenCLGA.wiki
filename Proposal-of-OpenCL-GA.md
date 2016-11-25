@@ -1,8 +1,10 @@
-# The Thought of Generic
+# Proposal 1 - Generic
+
+## The Thought of Generic
 
 Since the Genetic Algorithm is an abstract algorithm, we don't need to bind any predefined type with this algorithm. So, the thought of this proposal is **Generic**.
 
-## The Design of Gene
+### The Design of Gene
 
 We had already had a general Gene data structure in Python. It has a list of DNA, a list of DNA Candidates, and a mutate function, like:
 
@@ -44,14 +46,14 @@ The definitions are:
 
 With this type, we can operate the Gene1 similar to python version. 
 
-# The Design of Chromosome
+### The Design of Chromosome
 
 The Chromosome is a list of Gene, and a crossover function. This structure looks simpler than Gene. But it supports a list of different types of Gene. Strictly speaking, it supports a list of different types of candidates of a Gene. According to the design of Gene, we should design the Chromosome as the following:
 
 ```C
 
 typedef struct _ChromosomeInternal {
-  char data[];
+  char* data;
 } ChromosomeInternal;
 
 typedef struct _Chromosome {
@@ -77,7 +79,7 @@ chromosome_crossover(__global ChromosomeInternal* c) {
 
 ```
 
-# The Design of Fitness Function
+### The Design of Fitness Function
 
 The fitness function cannot be a generic version. So, we still need user to implement the fitness function like this:
 
@@ -87,7 +89,7 @@ float calc_fitness(__global Chromosome* c) {
 }
 ```
 
-# The Design of Main Function
+### The Design of Main Function
 
 The design of main function is pretty similar to current version. We only need to generate the procedure of GA, like:
 
@@ -116,6 +118,42 @@ __kernel void main(... a lot of parameters ...) {
 In sequential GA, the crossover can be done with any two chromosomes. In parallel GA, we cannot do it because we may crossover a chromosome which is also crossovered by other chromosome.
 
 So, we have three choices: 1. use elite list (the survivors), 2. group different chromosomes for crossover, 3. make it as a sequential. We should implement the elite list as our first version... 
+
+
+***
+
+
+# Proposal 2 - Enumerations
+
+According to the proposal 1, we know that all DNA in a Gene can be converted to a enumeration type, even it is primitive types.
+
+The proposal 2 is very similar to proposal 1. But we don't need to generate different types of Gene. We only need to know the size of each enumeration for each Gene, like:
+
+```C
+#define NUM_OF_GENE 7
+#define SIZE_OF_CHROMOSOME 17 // the sum of size of gene.
+int size_of_gene_enum[] = {7, 5, 3, 3, 9, 6, 7};
+int size_of_gene[] = {2, 3, 4, 3, 2, 1, 2};
+
+void gene_mutate(int* gene, int size_of_gene, int enum_size) {
+  // implementation of gene_mutate based on gene enum
+}
+
+void chromosome_mutate(int* chromosome) {
+  for (int i = 0; i < NUM_OF_GENE; i++) {
+    gene_mutate(chromosome, size_of_gene[i], size_of_gene_enum[i]);
+    chromosome += size_of_gene[i];
+  }
+}
+
+void chromosome_crossover(int* chromosome) {
+  // implementation of chromosome
+}
+
+```
+
+In this case, the fitness function cannot be similar to python version. It would be harder for a programmer who is not good at C to write it. But, this kind of design may be suitable for code generation from python, like py2opencl.
+
 
 # Unknown Things
 
