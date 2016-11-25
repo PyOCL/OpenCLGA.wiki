@@ -117,4 +117,8 @@ In sequential GA, the crossover can be done with any two chromosomes. In paralle
 
 So, we have three choices: 1. use elite list (the survivors), 2. group different chromosomes for crossover, 3. make it as a sequential. We should implement the elite list as our first version... 
 
+# Unknown Things
 
+- Can we cast the __global variable to different types of __global type??
+- Can we cast a pointer into a type which is stored at a variable??
+- How does C++ implement Generic?? May we do it in CL??
