@@ -1,0 +1,120 @@
+# The Thought of Generic
+
+Since the Genetic Algorithm is an abstract algorithm, we don't need to bind any predefined type with this algorithm. So, the thought of this proposal is **Generic**.
+
+## The Design of Gene
+
+We had already had a general Gene data structure in Python. It has a list of DNA, a list of DNA Candidates, and a mutate function, like:
+
+```python
+class Gene:
+    def __init__(self, dna, elements=HUMAN_DNA_ELEMENTS, name=""):
+        self.elements = elements
+        self.dna = dna
+    def mutate(self, prob=0.5):
+        # ... implementation ...
+```
+
+The variant variable of this Gene is the type of DNA. The type of DNA is the type of elements which is the candidates of the DNA. So, it is possible to probe the type of elements. If it is primitive types, like int, float, bool, char, we can just copy the data into CL. If it is object type, we can 1. index the elements, 2. convert DNA as int type, and copy the int value into CL.
+
+So, we can generate a similar structure in CL, like this one:
+
+```C
+typedef struct _Gene1 {
+  T dna[n];
+} Gene1;
+
+T Gene1_Candidates[] = new T {candidate1, candidate2, candidate3, ..., candidateN};
+int num_of_dna_in_gene1 = n;
+int num_of_candidate_of_gene1 = N;
+int size_of_dna_of_gene1 = sizeof(T);
+
+void gene1_mutate(__global Gene1* gene, T[] candidates, int num_of_dna, int num_of_candidate) {
+  // implementation of gene1 mutate
+}
+```
+
+The definitions are:
+
+- T is the type of candidates which is primitive.
+- Gene1 is the Gene whose data type is T.
+- Gene1_Candidates is an array of all candidates of Gene1.
+- n is the number of DNA of Gene1.
+- N is the number of candidates of DNA of Gene1.
+
+With this type, we can operate the Gene1 similar to python version. 
+
+# The Design of Chromosome
+
+The Chromosome is a list of Gene, and a crossover function. This structure looks simpler than Gene. But it supports a list of different types of Gene. Strictly speaking, it supports a list of different types of candidates of a Gene. According to the design of Gene, we should design the Chromosome as the following:
+
+```C
+
+typedef struct _ChromosomeInternal {
+  char data[];
+} ChromosomeInternal;
+
+typedef struct _Chromosome {
+  Gene1 gene1;
+  Gene2 gene2;
+  ...
+  GeneN geneN;
+} Chromosome;
+
+int num_of_gene = n;
+
+chromosome_mutate(__global ChromosomeInternal* c, int index_of_gene) {
+  switch (index_of_gene) {
+    case 1:
+      gene1_mutate((__global Gene1*)((__global char*) c + 0), Gene1_Candidates, num_of_dna_in_gene1, num_of_candidate_of_gene1);
+      break;
+  }
+}
+
+chromosome_crossover(__global ChromosomeInternal* c) {
+  // implementations of crossover
+}
+
+```
+
+# The Design of Fitness Function
+
+The fitness function cannot be a generic version. So, we still need user to implement the fitness function like this:
+
+```C
+float calc_fitness(__global Chromosome* c) {
+  // implementation of fitness function
+}
+```
+
+# The Design of Main Function
+
+The design of main function is pretty similar to current version. We only need to generate the procedure of GA, like:
+
+```C
+
+__kernel void main(... a lot of parameters ...) {
+
+  calc_fitness(thread_chromosome);
+
+  barrier(CLK_GLOBAL_MEM_FENCE);
+
+  sorting_fitness();
+  calc_survivors();
+
+  barrier(CLK_GLOBAL_MEM_FENCE);
+
+  crossover_based_on_survivors(thread_chromosome);
+
+  barrier(CLK_GLOBAL_MEM_FENCE);
+
+  mutate(thread_chromosome);
+
+}
+
+In sequential GA, the crossover can be done with any two chromosomes. In parallel GA, we cannot do it because we may crossover a chromosome which is also crossovered by other chromosome.
+
+So, we have three choices: 1. use elite list (the survivors), 2. group different chromosomes for crossover, 3. make it as a sequential. We should implement the elite list as our first version... 
+
+```
+
