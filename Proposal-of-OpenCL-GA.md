@@ -157,6 +157,6 @@ In this case, the fitness function cannot be similar to python version. It would
 
 # Unknown Things
 
-- Can we cast the __global variable to different types of __global type??
+- Can we cast the __global variable to different types of __global type?? [Issue 9](https://github.com/PyOCL/oclGA/issues/9)
 - Can we cast a pointer into a type which is stored at a variable??
 - How does C++ implement Generic?? May we do it in CL??
