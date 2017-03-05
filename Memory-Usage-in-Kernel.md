@@ -4,6 +4,8 @@ This page shares findings or problems we've encountered.
  - On CPU device, local memory is a regular RAM - same as global memory.
  - On GPU device, very fast on-chip controllable cache.
 
+ [Memory caching implementation on Intel architecture](https://software.intel.com/sites/landingpage/opencl/optimization-guide/Background.htm)
+
 TBD
 
 ### When is local memory used ?
@@ -20,7 +22,7 @@ TBD
 TBD
 
 ### When is private memory used ?
- - Used when a). register spilling [1] happens 2). private array is used.
+ - Used when a). [register spilling](https://en.wikipedia.org/wiki/Register_allocation#Spilling) happens 2). private array is used.
 
 TBD
 
@@ -28,7 +30,6 @@ TBD
 
 TBD
 
-[1] https://en.wikipedia.org/wiki/Register_allocation#Spilling
 
 ***
 ## Tested Devices Information 1
