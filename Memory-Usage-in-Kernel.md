@@ -61,6 +61,7 @@ TBD
    Local memory size                       :                                  32.00KB
    The max size of the device queue        :                                   4.00GB
    The size of the device queue            :                                   4.00GB
+   Compute Units                           :                                        4
 ```
 ***
 
