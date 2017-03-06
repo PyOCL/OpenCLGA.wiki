@@ -1,6 +1,6 @@
 This page shares findings or problems we've encountered.
 
-> NOTE : On windows, out of resources error may happen easily when NV device is used due to [TdrLevel](https://msdn.microsoft.com/en-us/library/windows/hardware/ff569918(v=vs.85).aspx), turn it off to fix it.
+> NOTE : On windows, out of resources error may happen easily when NV device is used due to [TdrLevel](https://msdn.microsoft.com/en-us/library/windows/hardware/ff569918(v=vs.85).aspx) enabled, turn it OFF to fix it.
 
 ## Local memory :
  - On CPU device, local memory is a regular RAM - same as global memory.
