@@ -11,12 +11,10 @@ To find out device local memory size
   import pyopencl as cl
   from pyopencl import device_info as di
   # dev is the target cl.Device instance.
-  lm_size = dev.get_info(di.LOCAL_MEM_SIZE)
+  local_memory_size = dev.get_info(di.LOCAL_MEM_SIZE)
   ```
 
  [Memory caching implementation on Intel architecture](https://software.intel.com/sites/landingpage/opencl/optimization-guide/Background.htm)
-
-TBD
 
 ### How to allocate local memory ?
  - Two ways
@@ -44,6 +42,9 @@ TBD
         {}
         ```
         > NOTE : The usage of local memory can NOT be calculated during compilation. Out-Of-Resources may happen during runtime.
+
+### Optimization for local memory ?
+  - [Intel devices](https://software.intel.com/sites/landingpage/opencl/optimization-guide/Local_Memory_Considerations.htm)
 
 ***
 ## Private memory :
