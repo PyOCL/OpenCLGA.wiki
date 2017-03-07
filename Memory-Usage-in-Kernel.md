@@ -25,13 +25,17 @@ TBD
           __local int localArray[1024];
         }
         ```
-   - b) Host-side allocation
-
-TBD
-
-### Example
-
-TBD
+   - b) Host-side allocation, e.g. allocating 32 KBs local memory.
+        - Python
+        ```
+        prog.test_input_local(queue, global_work_items, local_work_items, cl.LocalMemory(32*1024)).wait()
+        ```
+        - Kernel
+        ```
+        __kernel void test_input_local(local int* localArray)
+        {}
+        ```
+        > NOTE : The usage of local memory can NOT be calculated during compilation. Out-Of-Resources may happen during runtime.
 
 ***
 ## Private memory :
