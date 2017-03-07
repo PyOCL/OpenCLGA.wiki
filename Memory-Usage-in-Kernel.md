@@ -10,7 +10,22 @@ This page shares findings or problems we've encountered.
 
 TBD
 
-### When is local memory used ?
+### How to allocate local memory ?
+ - Two ways
+   - a) In-kernel allocation, e.g.
+
+        ```
+        #define LM_SIZE 1024
+        __kernel void test_1(...)
+        {
+          __local int localArray[LM_SIZE];
+        }
+        __kernel void test_2(...)
+        {
+          __local int localArray[1024];
+        }
+        ```
+   - b) Host-side allocation
 
 TBD
 
