@@ -5,6 +5,14 @@ This page shares findings or problems we've encountered.
 ## Local memory :
  - On CPU device, local memory is a regular RAM - same as global memory.
  - On GPU device, very fast on-chip controllable cache.
+ 
+To find out device local memory size 
+  ```
+  import pyopencl as cl
+  from pyopencl import device_info as di
+  # dev is the target cl.Device instance.
+  lm_size = dev.get_info(di.LOCAL_MEM_SIZE)
+  ```
 
  [Memory caching implementation on Intel architecture](https://software.intel.com/sites/landingpage/opencl/optimization-guide/Background.htm)
 
