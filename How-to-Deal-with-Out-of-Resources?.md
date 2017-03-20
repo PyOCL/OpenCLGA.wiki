@@ -6,7 +6,7 @@ There is a feature call [Timeout Detection and Recovery(TDR)](https://msdn.micro
 
 ## Symptom
 
-If you runs oclGA with one of the following arguments, you may see this **feature**:
+If you runs OpenCLGA with one of the following arguments, you may see this **feature**:
 
 - Large population.
 - High mutate ratio, like > 0.5.
