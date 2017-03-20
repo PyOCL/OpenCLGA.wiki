@@ -20,4 +20,3 @@ Please follow the URL: https://msdn.microsoft.com/en-us/library/windows/hardware
 
 There is a registry key called TdrLevel which is 3 (restore on timeout). You can add or change this value to 0. This is the most common way. If you don't want to disable it, you need to create the registry as 3 and add/enlarge the value of TdrDelay to have any value you feel better.
 
-If you 
