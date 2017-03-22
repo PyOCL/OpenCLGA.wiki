@@ -5,12 +5,10 @@ Control API is based on the Web Socket API of browsers. All messages are exchang
 
 ```json
     {
-      "data": {
-        "control": "run",
-        "payload": {
-          "prob_mutation": 0.15,
-          "prob_crossover": 0.8
-        }
+      "control": "run",
+      "payload": {
+        "prob_mutation": 0.15,
+        "prob_crossover": 0.8
       }
     }
 ```
@@ -21,9 +19,7 @@ A message without payload look like this one:
 
 ```json
 {
-  "data": {
-    "control": "run"
-  }
+  "control": "run"
 }
 ```
 
@@ -36,8 +32,7 @@ Control messages are sent from UI to server. The control message has 6 types: pr
 - prepare: this message creates an OpenCLGA instance and calls `prepare` API. The payload of this type contains generation count, population count, crossover ratio, mutation ratio, repopulating options, sharing options. An example can be found:
 
 ```json
-{
-  "data": {
+  {
     "control": "prepare",
     "payload": {
       "termination_type": {
@@ -52,7 +47,6 @@ Control messages are sent from UI to server. The control message has 6 types: pr
       "sharing_best_after": 10
     }
   }
-}
 ```
 
 
@@ -60,14 +54,12 @@ Control messages are sent from UI to server. The control message has 6 types: pr
 - restore: this message calls `restore` API of OpenCLGA. The payload of this type is a saved token for restoring. The saved token can be obtained from save event, which is dispatched when OpenCLGA finishes a save operation. An example can be found:
 
 ```json
-{
-  "data": {
+  {
     "control": "prepare",
     "payload": {
       "token": ".........."
     }
   }
-}
 ```
 
 - run: this message calls `run` API of OpenCLGA. The payload of this type is optional. We can override mutation ratio or crossover ratio through this message.
