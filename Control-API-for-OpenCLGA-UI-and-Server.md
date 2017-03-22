@@ -1,11 +1,11 @@
-We introduced server and client to support GA computation across different devices/computers. But we don't have an UI to control it. Before implementing the UI, we need to define the protocol for them, that is Control API. Control API is comprised of three parts: controls, states, and events.
+We introduced server and client to support GA computation across different devices/computers. But we don't have an UI to control it. Before implementing the UI, we need to define the protocol for them, that is Command API. Command API is comprised of three parts: controls, states, and events.
 
 ## Base
-Control API is based on the Web Socket API of browsers. All messages are exchanging through the data field of MessageEvent. The basic data payload example can be found as:
+Command API is based on the Web Socket API of browsers. All messages are exchanging through the data field of MessageEvent. The basic data payload example can be found as:
 
 ```json
     {
-      "control": "run",
+      "command": "run",
       "payload": {
         "prob_mutation": 0.15,
         "prob_crossover": 0.8
@@ -13,27 +13,27 @@ Control API is based on the Web Socket API of browsers. All messages are exchang
     }
 ```
 
-This JSON object the received MessageEvent object. In the data field, we put a control message which is from UI to request the execution of OpenCLGA. In this message, it has an optional payload which is the crossover and mutation ratio.
+This JSON object the received MessageEvent object. In the data field, we put a command message which is from UI to request the execution of OpenCLGA. In this message, it has an optional payload which is the crossover and mutation ratio.
 
 A message without payload look like this one:
 
 ```json
 {
-  "control": "run"
+  "command": "run"
 }
 ```
 
-Besides control message, we have status message and event message. These two messages are from server to UI.
+Besides command message, we have status message and event message. These two messages are from server to UI.
 
-## Control Message
+## Command Message
 
-Control messages are sent from UI to server. The control message has 6 types: prepare, pause, restore, run, save, stop.
+Command messages are sent from UI to server. The command message has 6 types: prepare, pause, restore, run, save, stop.
 
 - prepare: this message creates an OpenCLGA instance and calls `prepare` API. The payload of this type contains generation count, population count, crossover ratio, mutation ratio, repopulating options, sharing options. An example can be found:
 
 ```json
   {
-    "control": "prepare",
+    "command": "prepare",
     "payload": {
       "termination_type": {
         "count": 100000
@@ -55,7 +55,7 @@ Control messages are sent from UI to server. The control message has 6 types: pr
 
 ```json
   {
-    "control": "prepare",
+    "command": "prepare",
     "payload": {
       "token": ".........."
     }
