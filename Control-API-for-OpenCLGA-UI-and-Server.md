@@ -1,7 +1,7 @@
 We introduced server and client to support GA computation across different devices/computers. But we don't have an UI to control it. Before implementing the UI, we need to define the protocol for them, that is Command API. Command API is comprised of three parts: controls, states, and events.
 
 ## Base
-Command API is based on the Web Socket API of browsers. All messages are exchanging through the data field of MessageEvent. The basic data payload example can be found as:
+Control API is based on the Web Socket API of browsers. All messages are exchanging through the data field of MessageEvent. The basic data payload example can be found as:
 
 ```json
     {
