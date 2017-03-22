@@ -1,6 +1,6 @@
 We could know more details of OpenCLGA through its states. The following diagram is the states of OpenCL GA. It has 10 states. Each of them has its owned transitions:
 
-![states of OpenCL GA](https://c1.staticflickr.com/4/3955/33510735016_4c5c1eba4f_b.jpg)
+![states of OpenCL GA](https://c1.staticflickr.com/3/2822/33584467295_ff6e3637dc_b.jpg)
 
 1. Waiting: The waiting state is the first state of OpenCLGA. When we create the OpenCLGA, it is under this state. In waiting state, we can call two APIs, `prepare` or `restore`, to enter either preparing or restoring state. Please note they are exclusive.
 
