@@ -70,7 +70,7 @@ Command messages are sent from UI to server. The command message has 6 types: pr
 
 Event message is used by server to notify something changed.
 
-- statusChanged: this event is sent when the state of OpenCLGA changed.
+- statusChanged: this event is sent when a client's OpenCLGA state changed.
 - clientConnected: this event is sent when a new client connected.
 - clientLost: this event is sent when a client disconnected.
 - generationResult: this event is sent when a client report its generation result.
