@@ -1,4 +1,4 @@
-We introduced server and client to support GA computation across different devices/computers. But we don't have an UI to control it. Before implementing the UI, we need to define the protocol for them, that is Command API. Command API is comprised of three parts: controls, states, and events.
+We introduced server and client to support GA computation across different devices/computers. But we don't have an UI to control it. Before implementing the UI, we need to define the protocol for them, that is Control API. Control API is comprised of two parts: controls, and events.
 
 ## Base
 Control API is based on the Web Socket API of browsers. All messages are exchanging through the data field of MessageEvent. The basic data payload example can be found as:
@@ -66,6 +66,13 @@ Command messages are sent from UI to server. The command message has 6 types: pr
 - save: this message calls `save` API. After OpenCLGA saved, it sends an save event to notify user the saved token. There is no payload of this type.
 - stop: this message calls `stop` API. There is no payload of this type.
 
-## Status Message
-
 ## Event Message
+
+Event message is used by server to notify something changed.
+
+- statusChanged: this event is sent when the state of OpenCLGA changed.
+- clientConnected: this event is sent when a new client connected.
+- clientLost: this event is sent when a client disconnected.
+- generationResult: this event is sent when a client report its generation result.
+
+
