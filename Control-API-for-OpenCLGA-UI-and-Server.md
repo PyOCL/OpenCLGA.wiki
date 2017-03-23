@@ -70,9 +70,49 @@ Command messages are sent from UI to server. The command message has 6 types: pr
 
 Event message is used by server to notify something changed.
 
-- statusChanged: this event is sent when a client's OpenCLGA state changed.
-- clientConnected: this event is sent when a new client connected.
-- clientLost: this event is sent when a client disconnected.
-- generationResult: this event is sent when a client reports its generation result.
+- statusChanged: this event is sent when a client's OpenCLGA state changed. An example message can be:
 
+```json
+  {
+    "event": "statusChanged",
+    "client": 123,
+    "state": "running"
+  }
+```
+
+- clientConnected: this event is sent when a new client connected. An example message can be:
+
+```json
+  {
+    "event": "clientConnected",
+    "client": 123,
+    "platform": "Intel",
+    "name": "Intel i7 CPU",
+    "type": "cpu"
+  }
+```
+
+- clientLost: this event is sent when a client disconnected. An example message can be:
+
+```json
+  {
+    "event": "clientLost",
+    "client": 123
+  }
+```
+
+- generationResult: this event is sent when a client reports its generation result. The value in best result field is an array of object that object is a candidate value for each genes in the best chromosome. An example message can be:
+
+```json
+  {
+    "event": "generationResult",
+    "client": 123,
+    "result": {
+      "best_fitness": 1023,
+      "avg_fitness": 2230,
+      "worst_fitness": 2340,
+      "best_result": [{}, {}, {}]
+    }
+  }
+```
 
