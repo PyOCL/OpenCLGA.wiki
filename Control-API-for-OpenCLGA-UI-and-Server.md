@@ -73,6 +73,6 @@ Event message is used by server to notify something changed.
 - statusChanged: this event is sent when a client's OpenCLGA state changed.
 - clientConnected: this event is sent when a new client connected.
 - clientLost: this event is sent when a client disconnected.
-- generationResult: this event is sent when a client report its generation result.
+- generationResult: this event is sent when a client reports its generation result.
 
 
