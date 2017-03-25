@@ -70,11 +70,11 @@ Command messages are sent from UI to server. The command message has 6 types: pr
 
 Event message is used by server to notify something changed.
 
-- statusChanged: this event is sent when a client's OpenCLGA state changed. An example message can be:
+- stateChanged: this event is sent when a client's OpenCLGA state changed. An example message can be:
 
 ```json
   {
-    "event": "statusChanged",
+    "event": "stateChanged",
     "client": 123,
     "state": "running"
   }
