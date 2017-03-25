@@ -88,7 +88,8 @@ Event message is used by server to notify something changed.
     "client": 123,
     "platform": "Intel",
     "name": "Intel i7 CPU",
-    "type": "cpu"
+    "type": "cpu",
+    "ip": "127.0.0.1"
   }
 ```
 
