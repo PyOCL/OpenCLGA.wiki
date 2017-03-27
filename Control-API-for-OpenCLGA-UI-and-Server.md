@@ -35,10 +35,10 @@ Command messages are sent from UI to server. The command message has 6 types: pr
   {
     "command": "prepare",
     "payload": {
-      "termination_type": {
+      "termination": {
         "count": 100000
       },
-      "populations": 1000,
+      "population": 1000,
       "prob_mutation": 0.1,
       "prob_crossover": 0.8,
       "repopulating_type": {
