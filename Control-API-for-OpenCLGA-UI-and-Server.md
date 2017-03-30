@@ -76,9 +76,11 @@ Event message is used by server to notify something changed.
 
 ```json
   {
-    "event": "stateChanged",
-    "worker": 123,
-    "state": "running"
+    "type": "stateChanged",
+    "data": {
+      "worker": 123,
+      "state": "running"
+    }
   }
 ```
 
@@ -86,12 +88,14 @@ Event message is used by server to notify something changed.
 
 ```json
   {
-    "event": "workerConnected",
-    "worker": 123,
-    "platform": "Intel",
-    "name": "Intel i7 CPU",
-    "type": "cpu",
-    "ip": "127.0.0.1"
+    "type": "workerConnected",
+    "data": {
+      "worker": 123,
+      "platform": "Intel",
+      "name": "Intel i7 CPU",
+      "type": "cpu",
+      "ip": "127.0.0.1"
+    }
   }
 ```
 
@@ -99,8 +103,10 @@ Event message is used by server to notify something changed.
 
 ```json
   {
-    "event": "workerLost",
-    "worker": 123
+    "type": "workerLost",
+    "data": {
+      "worker": 123
+    }
   }
 ```
 
@@ -108,13 +114,15 @@ Event message is used by server to notify something changed.
 
 ```json
   {
-    "event": "generationResult",
-    "worker": 123,
-    "result": {
-      "best_fitness": 1023,
-      "avg_fitness": 2230,
-      "worst_fitness": 2340,
-      "best_result": [{}, {}, {}]
+    "type": "generationResult",
+    "data": {
+      "worker": 123,
+      "result": {
+        "best_fitness": 1023,
+        "avg_fitness": 2230,
+        "worst_fitness": 2340,
+        "best_result": [{}, {}, {}]
+      }
     }
   }
 ```
