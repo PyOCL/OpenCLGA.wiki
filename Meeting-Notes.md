@@ -9,6 +9,7 @@ Discussion items:
   * ark mode
   * replication mode
 * How to host UI source code and production code?
+* Jekyll
 * Recently changes discussion
   * python
   * ui
