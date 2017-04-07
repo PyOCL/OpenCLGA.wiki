@@ -25,14 +25,15 @@ a = veryveryveryveryveryveryveryveryverylong +
 ```
 
   * single quote or double quote: single quote
-  * python doc syntax, either
-    - 1) https://www.python.org/dev/peps/pep-0257/
-    - 2) https://www.stack.nl/~dimitri/doxygen/manual/docblocks.html#pythonblocks
+  * python doc syntax:
+    * https://www.stack.nl/~dimitri/doxygen/manual/docblocks.html#pythonblocks
 * Who and how to implement unfinished features?
-  * ark mode
-  * replication mode
+  * ark mode ==> John Hu
+  * replication mode ==> Kilik Kuo
+  * all features should export parameters to ocl_ga options.
 * How to host UI source code and production code?
-* Jekyll
+  * source code should be moved to another repo.
+  * production code should be in OpenCLGA repo.
 * Recently changes discussion
   * python
   * ui
