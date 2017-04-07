@@ -5,6 +5,8 @@ Discussion items:
   * space
   * single quote or double quote
   * python doc syntax
+    Either : 1) https://www.python.org/dev/peps/pep-0257/
+             2) https://www.stack.nl/~dimitri/doxygen/manual/docblocks.html#pythonblocks
 * Who and how to implement unfinished features?
   * ark mode
   * replication mode
