@@ -28,12 +28,12 @@ a = veryveryveryveryveryveryveryveryverylong +
   * python doc syntax:
     * https://www.stack.nl/~dimitri/doxygen/manual/docblocks.html#pythonblocks
 * Who and how to implement unfinished features?
-  * ark mode -- extinction -- ==> John Hu
-  * replication mode -- ???? -- ==> Kilik Kuo
+  * ark mode -- extinction -- ==> John Hu #30
+  * replication mode -- ???? -- ==> Kilik Kuo #31
   * all features should export parameters to ocl_ga options.
 * How to host UI source code and production code?
-  * source code should be moved to another repo.
-  * production code should be in OpenCLGA repo.
+  * source code should be moved to another repo. #32
+  * production code should be in OpenCLGA repo. #33
 * Recently changes discussion
   * python
   * ui
