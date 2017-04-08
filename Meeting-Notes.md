@@ -4,25 +4,25 @@ Discussion items:
 * What's the correct Python syntax?
   * space
 
-```python
-# Sample of space for { }
-# 1. We should leave a space after { and before }. If we have double }}, we don't need to add extra space between two }}.
-self.__send({ "type": "workerLost",
-              "dataValue": { "worker": self.uuid }})
+    ```python
+    # Sample of space for { }
+    # 1. We should leave a space after { and before }. If we have double }}, we don't need to add extra space between two }}.
+    self.__send({ "type": "workerLost",
+                  "dataValue": { "worker": self.uuid }})
 
-```
+    ```
 
   * max characters of a single line: 80
 
-```python
-# If a line is too long, we should wrap the line at separator or operator, like:
-self.__send({ "type": "workerLost",
-              "dataValue": { "worker": self.uuid }})
+    ```python
+    # If a line is too long, we should wrap the line at separator or operator, like:
+    self.__send({ "type": "workerLost",
+                  "dataValue": { "worker": self.uuid }})
 
-a = veryveryveryveryveryveryveryveryverylong +
-    veryveryveryveryveryshort
+    a = veryveryveryveryveryveryveryveryverylong +
+        veryveryveryveryveryshort
 
-```
+    ```
 
   * single quote or double quote: single quote
   * python doc syntax:
