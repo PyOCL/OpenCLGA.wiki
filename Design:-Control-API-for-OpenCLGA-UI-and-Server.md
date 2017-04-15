@@ -44,7 +44,8 @@ Command messages are sent from UI to server. The command message has 6 types: pr
       "prob_crossover": 0.8,
       "extinction": {
         "type": "best_avg",
-        "diff": 1
+        "diff": 1,
+        "ratio": 0.9
       },
       "elitism_mode":{
         "top": 10,
