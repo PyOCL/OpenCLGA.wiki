@@ -29,7 +29,7 @@ Besides command message, we have status message and event message. These two mes
 
 Command messages are sent from UI to server. The command message has 6 types: prepare, pause, restore, run, save, stop.
 
-- prepare: this message creates an OpenCLGA instance and calls `prepare` API. The payload of this type contains generation count, population count, crossover ratio, mutation ratio, repopulating options, sharing options. An example can be found:
+- prepare: this message creates an OpenCLGA instance and calls `prepare` API. The payload of this type contains generation count, population count, crossover ratio, mutation ratio, extinction options, elitism options. An example can be found:
 
 ```json
   {
@@ -42,11 +42,14 @@ Command messages are sent from UI to server. The command message has 6 types: pr
       "population": 1000,
       "prob_mutation": 0.1,
       "prob_crossover": 0.8,
-      "repopulating": {
+      "extinction": {
         "type": "best_avg",
         "diff": 1
       },
-      "sharing_best_after": 10
+      "elitism_mode":{
+        "top": 10,
+        "every": 100
+      }
     }
   }
 ```
