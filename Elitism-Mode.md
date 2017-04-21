@@ -5,3 +5,6 @@ It's possible to collect the top N x M(worker devices) chromosomes from all work
 
 # Simple Diagram
 <img src="https://docs.google.com/drawings/d/1n3reeooxUy2JKH0ZrcKLw4NzaHF4MwHw0-n-zJQG_Yw/pub?w=550&amp;h=148">
+
+# Dive into the code
+...
