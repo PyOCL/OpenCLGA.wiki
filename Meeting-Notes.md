@@ -1,3 +1,14 @@
+### April 28th, 2017
+
+Discussion items:
+* Task assignment:
+  * @kilikkuo: updates getting started, readme.md to have more information and AMD driver installation.
+  * @john-hu: write a tutorial with a new example.
+* Future roadmap:
+  * [Issue 7](https://github.com/PyOCL/OpenCLGA/issues/7)
+
+Place: [Queen Coffee【慢。輕食。鬆餅】](https://goo.gl/maps/3DGfNKeQv2L2)
+
 ### April 7th, 2017
 
 Discussion items:
