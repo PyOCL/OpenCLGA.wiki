@@ -6,7 +6,7 @@ Let's see the TSP examples:
 
 # TSP Example
 
-A TSP chromosome is comprised of the cities. In the Taiwan Travel example, we use an array of dicts to denote the [cities](https://github.com/PyOCL/OpenCLGA/blob/caa1eb49b51352529f6513894754c5e2e4d3d939/examples/taiwan_travel/taiwan_travel_server.py#L52). The cities is an argument of SimpleGene, which we call it [elements](https://github.com/PyOCL/OpenCLGA/blob/caa1eb49b51352529f6513894754c5e2e4d3d939/OpenCLGA/simple_gene.py#L14) of a Gene. The `elements` term means we will use cities as the candidates for populating chromosome/gene. The current implementation, we use index of elements in the kernel code to denote an element of the `elements`. Let's see:
+A TSP chromosome is comprised of the cities. In the Taiwan Travel example, we use an array of dicts to denote the [cities](https://github.com/PyOCL/OpenCLGA/blob/caa1eb49b51352529f6513894754c5e2e4d3d939/examples/taiwan_travel/taiwan_travel_server.py#L52). The cities is an argument of SimpleGene, which we call it [elements](https://github.com/PyOCL/OpenCLGA/blob/caa1eb49b51352529f6513894754c5e2e4d3d939/OpenCLGA/simple_gene.py#L14) of a Gene. The `elements` term means we will use cities as the candidates for populating chromosome/gene. The current implementation, we use the index of elements in the kernel code to denote an element of the `elements`. Let's see:
 
 ```python
     city1 = {}
