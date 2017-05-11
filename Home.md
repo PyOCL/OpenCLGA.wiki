@@ -1,4 +1,4 @@
-Thank you for interesting OpenCLGA, we will write more documents to help you to understand how to use it and how to extend it.
+Thank you for interesting in OpenCLGA, we will write more documents to help you to understand how to use it and how to extend it.
 
 ## Documents
 * [OpenCLGA Distributed Mode](https://github.com/PyOCL/OpenCLGA/wiki/OpenCLGA-Distributed-Model): This doc is about the design of distributed mode.
