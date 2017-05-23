@@ -1,3 +1,11 @@
+### May 23th, 2017
+
+Discussion items:
+* sync changes
+* rehearsal
+
+Place: [丹堤咖啡](https://goo.gl/maps/kLY1zTPzmAJ2)
+
 ### April 28th, 2017
 
 Discussion items:
