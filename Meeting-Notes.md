@@ -3,6 +3,9 @@
 Discussion items:
 * sync changes
 * rehearsal
+  * two bugs found
+    * elitism mode is not working
+    * server doesn't response anything if we use large parameter of elitism mode
 
 Place: [丹堤咖啡](https://goo.gl/maps/kLY1zTPzmAJ2)
 
