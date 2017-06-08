@@ -1,5 +1,9 @@
 Thank you for interesting in OpenCLGA, we will write more documents to help you to understand how to use it and how to extend it.
 
+## Tutorial
+
+* Tutorial - [power station example](https://github.com/PyOCL/OpenCLGA/wiki/Tutorial)
+
 ## Documents
 * [OpenCLGA Distributed Mode](https://github.com/PyOCL/OpenCLGA/wiki/OpenCLGA-Distributed-Model): This doc is about the design of distributed mode.
 * [Chromosome Mapping Between Python and OpenCL](https://github.com/PyOCL/OpenCLGA/wiki/Chromosome-Mapping-Between-Python-and-OpenCL): We should know it before writing a fitness function.
